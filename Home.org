@@ -1,0 +1,162 @@
+==============================
+PasswordManager
+==============================
++ Adding Hardware lock! (preventing accidently unlocking in pocket)
++ To display password keep button pressed
+
++ Hardware
+	- IC
+	- Display
+	- Battery
+	- BatteryHolder
+	- Case
+	- LED (Data transmission)
+	- Button #1: Back
+	- Button #2: Next / Go into
+	- Button #3: Up / Select next character
+	- Button #4: Down / Select previous character
+	- Button #5: OK / Boot up
+	- (Button #6: Enable data transmission)
++ Data
+	- SecurityToken
++ Menu
+	+ Settings
+		- Change MainPassword
+		- Auto shutdown (seconds)
+		- Default view (Main, Passwords)
+	+ Passwords
+		- Add
+			- Type name       (Button #5: next step, Button #1: cancel)
+			- Type username   (Button #5: next step, Button #1: back to name)
+			- Create password (Button #2: recreate a password, Button #5: save data, Button #1: back to name)
+		+ Item #1
+			- Show username and password
+			- Rename
+			- Change username
+			- Create new password
+			- Delete
+		+ Item #2
+			- Show username and password
+			- Rename
+			- Delete
+		+ Item #3
+			- ...
+		+ ...
+		
+		
+
+==============================
+USBController
+==============================
++ Hardware
+	- USB-Connector
+	- Light sensor
+	- LED (Status)
++ Data
+
+
+		
+==============================
+Cloner
+==============================
++ Hardware
+	
++ Data
+	- SecurityToken
+
+
+=
+public class Menu
+{
+        public List<Menu> Parent { get; set; }
+        public string Name { get; set; }
+        public List<Menu> SubMenus { get; set; }
+
+        public Menu(List<Menu> parent, string name)
+            : this(parent, name, null)
+        {
+        }
+        public Menu(List<Menu> parent, string name, List<Menu> subMenus)
+        {
+            Parent = parent;
+            Name = name;
+            SubMenus = subMenus;
+        }
+    }
+
+    public class ConsoleOutput
+    {
+        public void WriteLines(List<Menu> menus, int selectedIndex)
+        {
+            Console.Clear();
+
+            for(int index = 0; index < menus.Count; index++)
+            {
+                Menu current = menus[index];
+
+
+                if (index == selectedIndex)
+                {
+                    Console.WriteLine($"[{current.Name}]");
+                }
+                else
+                {
+                    Console.WriteLine($" {current.Name} ");
+                }
+            }
+        }
+    }
+class Program
+    {
+        static void Main(string[] args)
+        {
+            List<Menu> menus = new List<Menu>();
+            menus.Add(new Menu(null, "Settings", new List<Menu>() {
+                new Menu(menus, "Reset Password"),
+                new Menu(menus, "Auto shutdown (seconds)"),
+                new Menu(menus, "Default view (Main, Passwords)") }
+            ));                            
+
+            menus.Add(new Menu(null, "Passwords"));
+            
+
+            int selectionIndex = 0;
+            while (true)
+            {
+                switch (Console.ReadKey().Key)
+                {
+                    case ConsoleKey.Escape:
+                        return;
+                    case ConsoleKey.UpArrow:
+                        if (selectionIndex > 0)
+                            selectionIndex--;
+                        break;
+                    case ConsoleKey.DownArrow:
+                        if (selectionIndex < menus.Count - 1)
+                            selectionIndex++;
+                        break;
+                    case ConsoleKey.RightArrow:
+                        if (menus[selectionIndex].SubMenus != null)
+                            menus = menus[selectionIndex].SubMenus;
+                        break;
+                    case ConsoleKey.LeftArrow:
+                        if (menus[selectionIndex].Parent != null)
+                            menus = menus[selectionIndex].Parent;
+                        break;
+                    default:
+                        break;
+
+                }
+
+                PrintMenus(menus, selectionIndex);
+            }
+        }
+
+        private static void PrintMenus(List<Menu> menus, int index)
+        {
+            ConsoleOutput cs = new ConsoleOutput();
+            cs.WriteLines(menus, index);
+        }
+    }
+=
+
