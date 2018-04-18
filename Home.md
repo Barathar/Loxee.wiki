@@ -1,6 +1,9 @@
 ==============================
 PasswordManager
 ==============================
++ Adding Hardware lock! (preventing accidently unlocking in pocket)
++ To display password keep button pressed
+
 + Hardware
 	- IC
 	- Display
