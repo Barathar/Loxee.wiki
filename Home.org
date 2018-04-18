@@ -1,6 +1,9 @@
 ==============================
 PasswordManager
 ==============================
+
+- Write Prototype tool for simulating behaviour! (windows form app)
+
 + Adding Hardware lock! (preventing accidently unlocking in pocket)
 + To display password keep button pressed
 
